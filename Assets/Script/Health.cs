@@ -33,6 +33,8 @@ public class Health : MonoBehaviour
     {
         if (invincible || dead) return;
         hp -= dmg;
+        HitFlash.Flash(gameObject);              // НОВОЕ (13): яйцо белое на 0.08 с
+        Juice.PlayerHurt(transform.position);    // НОВОЕ (13): скорлупа, тряска, hit stop
         if (hp <= 0)
         {
             GameOver();
@@ -45,6 +47,7 @@ public class Health : MonoBehaviour
     public void Heal(int amount)
     {
         if (dead) return;
+        Juice.Pickup(transform.position);        // НОВОЕ (13): сердце - тоже pickup
         hp = Mathf.Min(hp + amount, stats.maxHp);   // НОВОЕ: максимум из ассета
         src.PlayVaried(healClip);
     }

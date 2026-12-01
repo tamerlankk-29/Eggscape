@@ -22,6 +22,7 @@ public class BombHazard : Hazard
     {
         GameObject fx = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         Destroy(fx, ExplosionFxTime);
+        Juice.Explosion(transform.position);   // НОВОЕ (13): частицы + небольшая тряска
         Destroy(gameObject);
     }
 }
