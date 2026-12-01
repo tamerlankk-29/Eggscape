@@ -8,7 +8,7 @@ public class Player3D : MonoBehaviour
     // Геометрия и ощущение, не баланс:
     const float GroundCheckDistance = 0.6f;   // луч вниз: радиус шара 0.5 + запас 0.1
     const float SpinDamping = 0.9f;           // как быстро гаснет вращение при торможении
-    const float DustFallSpeed = 4f;           // НОВОЕ (13): пыль при приземлении, если падали быстрее 4 м/с
+    const float DustFallSpeed = 2.5f;         // НОВОЕ (13): пыль при приземлении, если падали быстрее 2.5 м/с
     const float FeetOffset = 0.5f;            // НОВОЕ (13): низ шара (радиус 0.5)
 
     public PlayerStats stats;                 // НОВОЕ: перетащи Assets/Data/Player_Stats

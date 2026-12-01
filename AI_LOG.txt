@@ -53,3 +53,12 @@ Claude wrote: Sfx.cs, MusicManager.cs, SoundManager.cs, VolumeSettings.cs, Scene
   Converted the two Pixabay MP3 tracks to OGG.
 I did: all sounds in jfxr, the AudioMixer (groups, exposed params, snapshots), the Audio prefab,
   SceneMusic in every scene, Output of every AudioSource, the settings sliders, tests and video.
+
+=== Assignment 13 - Juice Pass ===
+Tool: Claude (claude.ai, agent with access to my project folder)
+Asked: step-by-step guide and the juice scripts.
+Claude wrote: Juice.cs, CameraShake.cs, HitStop.cs, HitFlash.cs, FpsCounter.cs, JuiceSwitch.cs,
+  Editor/JuiceTools.cs (builds 6 particle prefabs, 2 particle materials, JuiceProfile and Juice prefab);
+  edited CameraFollow, Player3D, Health, EnemyHealth, Boss, Bullet, BombHazard, LevelLoader, PauseMenu.
+I did: the HitFlash Shader Graph and material, checked and tuned particles and post-processing,
+  readability tests, the phone test (FPS + Profiler), the before/after video.

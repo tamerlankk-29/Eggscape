@@ -21,3 +21,9 @@
 2026-11-24  Kept save version 1 when adding musicVolume and sfxVolume: a new version would make Repair wipe all progress. Old save files just get the defaults.
 2026-11-24  Music at full volume covered the enemy wind-ups. Default mix is now Music -8 dB, SFX -3 dB (0.4 and 0.7 on the sliders).
 2026-11-24  Deleted 'Subwoofer Lullaby' (C418, Minecraft) from Assets: unused and no free license. Every sound in README now has a source and license.
+## Week 13 - Juice Pass
+2026-12-01  Asked Claude for the juice scripts. CameraFollow sets the camera every frame, so a shake that moves the camera would be erased. CameraShake now only computes an offset and CameraFollow adds it after LookAt.
+2026-12-01  The animals and the egg are FBX models with several embedded materials, so a texture Lerp flash would mean rebuilding every material. Hit flash swaps all sharedMaterials to one HitFlash Shader Graph material for 0.08 s: no new Material per hit.
+2026-12-01  The lecture's hit stop sets timeScale back to 1 even if the player pressed pause during the freeze. Added a PauseMenu.Paused check.
+2026-12-01  Win confetti was never visible because the next scene loaded at once. LevelLoader now waits 1 s (realtime) before loading.
+2026-12-01  Landing dust was hard to see on the light green grass. FX_Dust: darker brown colour, alpha 0.6 → 0.85, size 0.15-0.35 → 0.3-0.6, 14-18 particles; dust now starts at a 2.5 m/s fall instead of 4.
