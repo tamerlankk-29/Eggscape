@@ -31,6 +31,7 @@ public class Bullet : MonoBehaviour
         Hazard h = other.GetComponent<Hazard>();
         if (h != null && !(h is Heart))
         {
+            Juice.EnemyHit(transform.position);   // НОВОЕ (13): камень или бомба сбиты - искры
             Destroy(other.gameObject);
             Destroy(gameObject);
         }

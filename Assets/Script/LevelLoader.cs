@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -5,6 +6,8 @@ using UnityEngine.SceneManagement;
 // враги и их точки, дождь опасностей, цель, время, падение, очки, сохранение при победе.
 public class LevelLoader : MonoBehaviour
 {
+    const float WinDelay = 1f;            // НОВОЕ (13): секунда, чтобы увидеть конфетти до смены сцены
+
     // Текущий уровень: Player3D, Boss и Hud находят его без поиска по сцене
     public static LevelLoader Current { get; private set; }
 
@@ -74,6 +77,15 @@ public class LevelLoader : MonoBehaviour
         Debug.Log("Level " + level.number + " complete: score " + score + ", time " + elapsed.ToString("0.0") + " s");
         SaveSystem.LevelCompleted(level.number, score, elapsed);
         SoundManager.Win();                   // НОВОЕ (12): звук победы доиграет уже в следующей сцене
+        Juice.Win(player != null ? player.transform.position : transform.position);   // НОВОЕ (13): конфетти
+        StartCoroutine(LoadNextAfterDelay());
+    }
+
+    // НОВОЕ (13): реальное время - пауза или hit stop не задержат переход навсегда
+    IEnumerator LoadNextAfterDelay()
+    {
+        yield return new WaitForSecondsRealtime(WinDelay);
+        Time.timeScale = 1f;                  // если игрок успел нажать паузу - следующая сцена не замёрзнет
         SceneManager.LoadScene(level.nextScene);
     }
 

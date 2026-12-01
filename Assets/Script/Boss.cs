@@ -11,6 +11,7 @@ public class Boss : MonoBehaviour
     const float ShakeSpeed = 20f;
     const float SpawnForward = 2f;     // м, помидор появляется перед коровой, а не внутри
     const float SpawnUp = 1f;
+    const float HitHeight = 1.5f;      // НОВОЕ (13): искры на уровне тела коровы
 
     public BossStats stats;               // НОВОЕ: Cow_Stats
     public Transform player;
@@ -45,9 +46,13 @@ public class Boss : MonoBehaviour
         if (dead) return;
         hp--;
         hpBar.value = hp;
+        Vector3 point = transform.position + Vector3.up * HitHeight;
+        HitFlash.Flash(gameObject);       // НОВОЕ (13)
+        Juice.EnemyHit(point);            // НОВОЕ (13)
         if (hp <= 0)
         {
             dead = true;
+            Juice.EnemyKilled(point);     // НОВОЕ (13)
             StopAllCoroutines();
             if (LevelLoader.Current != null) LevelLoader.Current.Complete();   // НОВОЕ: очки + сохранение + Win
             else Debug.LogWarning("No LevelLoader in Level3");

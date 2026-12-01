@@ -8,6 +8,8 @@ public class Player3D : MonoBehaviour
     // Геометрия и ощущение, не баланс:
     const float GroundCheckDistance = 0.6f;   // луч вниз: радиус шара 0.5 + запас 0.1
     const float SpinDamping = 0.9f;           // как быстро гаснет вращение при торможении
+    const float DustFallSpeed = 2.5f;         // НОВОЕ (13): пыль при приземлении, если падали быстрее 2.5 м/с
+    const float FeetOffset = 0.5f;            // НОВОЕ (13): низ шара (радиус 0.5)
 
     public PlayerStats stats;                 // НОВОЕ: перетащи Assets/Data/Player_Stats
     public Animator animator;                 // Animator на EggHolder (Speed, Grounded, Jump)
@@ -24,6 +26,7 @@ public class Player3D : MonoBehaviour
     AudioSource src;
     Transform cam;
     Vector2 move;
+    float fallSpeed;                          // НОВОЕ (13): самая быстрая скорость падения в этом прыжке (<0)
 
     void Awake()
     {
@@ -63,7 +66,15 @@ public class Player3D : MonoBehaviour
     // НОВОЕ: проверка падения ушла в LevelLoader (высота теперь в LevelData.fallY)
     void Update()
     {
+        bool wasGrounded = grounded;
         grounded = IsGrounded();
+        // НОВОЕ (13): приземление = был в воздухе, стал на земле, падал быстро -> пыль
+        if (!grounded) fallSpeed = Mathf.Min(fallSpeed, rb.linearVelocity.y);
+        else
+        {
+            if (!wasGrounded && fallSpeed < -DustFallSpeed) Juice.Land(transform.position + Vector3.down * FeetOffset);
+            fallSpeed = 0f;
+        }
         Vector3 flat = rb.linearVelocity;
         flat.y = 0f;
         animator.SetFloat("Speed", flat.magnitude);
@@ -103,6 +114,7 @@ public class Player3D : MonoBehaviour
     {
         if (other.CompareTag("Coin"))
         {
+            Juice.Pickup(other.transform.position);   // НОВОЕ (13): золотые искры
             Destroy(other.gameObject);
             coins++;
             src.PlayVaried(coinClip);
