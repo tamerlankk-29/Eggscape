@@ -27,3 +27,4 @@
 2026-12-01  The lecture's hit stop sets timeScale back to 1 even if the player pressed pause during the freeze. Added a PauseMenu.Paused check.
 2026-12-01  Win confetti was never visible because the next scene loaded at once. LevelLoader now waits 1 s (realtime) before loading.
 2026-12-01  Landing dust was hard to see on the light green grass. FX_Dust: darker brown colour, alpha 0.6 → 0.85, size 0.15-0.35 → 0.3-0.6, 14-18 particles; dust now starts at a 2.5 m/s fall instead of 4.
+2026-12-01  Phone test on a borrowed Samsung Galaxy Note 8 (development build, Profiler over USB): almost every frame under 16 ms (60 FPS) with all effects on. The slowest frame was 58 ms: the main thread waited for the GPU (Gfx.WaitForPresent) once, the first time an effect appeared (shader compiled on Vulkan). It does not repeat, so I cut nothing.
