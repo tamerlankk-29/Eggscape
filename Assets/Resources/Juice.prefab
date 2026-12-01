@@ -103,7 +103,7 @@ MonoBehaviour:
   pickupFx: {fileID: 8700611779626971328, guid: 6520aa7abd3b3944d9621aad522e6010, type: 3}
   dustFx: {fileID: 7911110897969685105, guid: cec8125239ddc184b9ed4b6dee9cff7d, type: 3}
   winFx: {fileID: 299213297685707678, guid: 37911ae954020384da85d8a21d07e3fa, type: 3}
-  flashMaterial: {fileID: 0}
+  flashMaterial: {fileID: 2100000, guid: 1bda5eb68d6965d46bf328be4bff48ff, type: 2}
   postVolume: {fileID: 970510881518955673}
 --- !u!114 &4956749686782794742
 MonoBehaviour:
