@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+// Неделя 8-9. HUD: сердца, счётчик монет и (необязательно) таймер.
+// Каждый кадр читает жизни из Health и монеты из Player3D. Цель уровня - из LevelData (неделя 11):
+// на уровне с боссом вместо монет пишет "Победи корову!" (неделя 14: на выбранном языке).
 public class Hud : MonoBehaviour
 {
     public Image[] hearts;
