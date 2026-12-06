@@ -4,7 +4,7 @@ using UnityEngine.Pool;
 // Пуля яйца. Скорость и время жизни передаёт Shooter из PlayerStats.
 public class Bullet : MonoBehaviour
 {
-    public ObjectPool<Bullet> pool;   // НОВОЕ (14): ставит Shooter. Пусто = пуля без пула (POOL OFF)
+    [System.NonSerialized] public ObjectPool<Bullet> pool;   // НОВОЕ (14): ставит Shooter. Пусто = пуля без пула (POOL OFF)
     float life;                       // сколько ещё жить, с
 
     // НОВОЕ: вместо Start с числами 12 и 3

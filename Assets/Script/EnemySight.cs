@@ -18,7 +18,7 @@ public class EnemySight : MonoBehaviour
 
     void Awake()
     {
-        Player3D p = FindFirstObjectByType<Player3D>();   // ищем ОДИН раз, не в Update
+        Player3D p = FindAnyObjectByType<Player3D>();   // ищем ОДИН раз, не в Update
         if (p != null)
         {
             Player = p.transform;

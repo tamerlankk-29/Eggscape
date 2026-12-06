@@ -5,7 +5,7 @@ using UnityEngine.Pool;
 // Unity зовёт OnParticleSystemStopped, и мы возвращаем объект в пул вместо Destroy.
 public class PooledParticle : MonoBehaviour
 {
-    public ObjectPool<ParticleSystem> pool;
+    [System.NonSerialized] public ObjectPool<ParticleSystem> pool;
     bool released;
 
     void OnEnable()
