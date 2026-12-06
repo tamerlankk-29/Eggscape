@@ -23,7 +23,7 @@ public class Hud : MonoBehaviour
         for (int i = 0; i < hearts.Length; i++)
             hearts[i].enabled = i < health.hp;
         bool bossLevel = LevelLoader.Current != null && LevelLoader.Current.Level.goal == LevelGoal.DefeatBoss;
-        coinText.text = bossLevel ? "Defeat the cow!" : "x " + player.coins + " / " + player.coinsNeeded;  // НОВОЕ: цель из LevelData
+        coinText.text = bossLevel ? L10n.Get("hud_boss") : "x " + player.coins + " / " + player.coinsNeeded;  // НОВОЕ: цель из LevelData
         if (timeText != null && LevelLoader.Current != null)
             timeText.text = Mathf.CeilToInt(LevelLoader.Current.TimeLeft).ToString();
     }

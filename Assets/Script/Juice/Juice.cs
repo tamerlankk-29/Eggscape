@@ -1,7 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Pool;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
+using ParticlePool = UnityEngine.Pool.ObjectPool<UnityEngine.ParticleSystem>;
 
 // Game feel всей игры в одном месте. Скрипты игры не знают, какие частицы, какая тряска
 // и какой hit stop: они только говорят "что случилось" (Juice.EnemyHit, Juice.PlayerHurt ...).
@@ -82,10 +85,43 @@ public class Juice : MonoBehaviour
     public static void Land(Vector3 point)        { if (I == null) return; Burst(I.dustFx, point); }
     public static void Win(Vector3 point)         { if (I == null) return; Burst(I.winFx, point);        HitStop.Freeze(0.08f); }
 
-    // Частицы сами удаляются (Stop Action = Destroy), пул будет на неделе 14
+    // НОВОЕ (14): частицы из пула. Один пул на каждый префаб (FX_Hit, FX_Dust ...).
+    // POOL OFF (PoolSwitch) = старый путь недели 13: Instantiate, а префаб сам удаляется (Stop Action = Destroy)
+    readonly Dictionary<ParticleSystem, ParticlePool> pools = new Dictionary<ParticleSystem, ParticlePool>();
+
     static void Burst(ParticleSystem prefab, Vector3 point)
     {
         if (prefab == null || !JuiceSwitch.On) return;
-        Instantiate(prefab, point, Quaternion.identity);
+        if (!PoolSwitch.On)
+        {
+            Instantiate(prefab, point, Quaternion.identity);
+            return;
+        }
+        ParticleSystem ps = I.PoolFor(prefab).Get();               // берём погасший объект или создаём новый
+        ps.transform.SetPositionAndRotation(point, Quaternion.identity);
+        ps.gameObject.SetActive(true);                              // включаем ПОСЛЕ переноса, иначе вспыхнет на старом месте
+        ps.Play(true);
+    }
+
+    ParticlePool PoolFor(ParticleSystem prefab)
+    {
+        if (pools.TryGetValue(prefab, out ParticlePool existing)) return existing;
+        ParticlePool pool = null;
+        pool = new ParticlePool(
+            createFunc: () =>
+            {
+                ParticleSystem ps = Instantiate(prefab, transform);     // ребёнок Juice: живёт между сценами
+                ps.gameObject.SetActive(false);
+                ParticleSystem.MainModule main = ps.main;
+                main.stopAction = ParticleSystemStopAction.Callback;    // не Destroy, а сигнал "погас"
+                ps.gameObject.AddComponent<PooledParticle>().pool = pool;
+                return ps;
+            },
+            actionOnGet: null,                                          // включает Burst сам, после переноса
+            actionOnRelease: ps => ps.gameObject.SetActive(false),
+            actionOnDestroy: ps => Destroy(ps.gameObject),              // только если пул переполнен
+            collectionCheck: false, defaultCapacity: 4, maxSize: 20);
+        pools[prefab] = pool;
+        return pool;
     }
 }

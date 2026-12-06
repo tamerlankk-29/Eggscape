@@ -15,6 +15,7 @@ public class Health : MonoBehaviour
 
     bool invincible;
     bool dead;                        // НОВОЕ (12): умерли и ждём перезапуска
+    bool revived;                     // НОВОЕ (14): +1 жизнь за рекламу - один раз за попытку
     Renderer[] rends;
     AudioSource src;
 
@@ -83,7 +84,27 @@ public class Health : MonoBehaviour
     IEnumerator RestartAfterDeath()
     {
         yield return new WaitForSeconds(DeathDelay);
+        // НОВОЕ (14): реклама загружена и +1 ещё не было -> игрок сам выбирает: "+1 жизнь (реклама)" или "Заново"
+        if (!revived && LevelLoader.Current != null && Ads.RewardReady)
+        {
+            DeathOffer.Show(this);
+            yield break;
+        }
+        Restart();
+    }
+
+    public void Restart()
+    {
         if (LevelLoader.Current != null) LevelLoader.Current.Restart();
         else SceneManager.LoadScene(SceneManager.GetActiveScene().name);   // старая сцена без LevelLoader
+    }
+
+    // НОВОЕ (14): зовёт DeathOffer ТОЛЬКО из reward-колбэка (игрок досмотрел рекламу до конца)
+    public void Revive()
+    {
+        revived = true;
+        dead = false;
+        hp = 1;
+        StartCoroutine(Invincibility());   // пара секунд, чтобы отойти от шипов
     }
 }

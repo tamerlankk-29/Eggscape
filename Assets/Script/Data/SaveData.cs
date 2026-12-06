@@ -18,6 +18,7 @@ public class GameSettings
     public float musicVolume = 0.4f; // НОВОЕ (12): 0..1, музыка (MusicVol). 0.4 = -8 dB: музыка под эффектами
     public float sfxVolume = 0.7f;   // НОВОЕ (12): 0..1, эффекты (SFXVol). 0.7 = -3 dB
     public bool music = true;        // галочка Music: выкл = музыка молчит во всей игре
+    public string language = "kk";   // НОВОЕ (14): kk / ru / en
     public bool fullscreen = true;
     public string playerName = "";
     public int colorIndex = 0;

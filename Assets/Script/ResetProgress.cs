@@ -14,9 +14,7 @@ public class ResetProgress : MonoBehaviour
         SaveData d = SaveSystem.Data;
         int best = 0;
         foreach (LevelRecord r in d.records) best = Mathf.Max(best, r.bestScore);
-        message.text = "Delete all progress?\n"
-                     + d.records.Count + " finished level(s), best score " + best + ",\n"
-                     + "unlocked levels and settings will be lost.";
+        message.text = L10n.Format("msg_reset", d.records.Count, best);   // НОВОЕ (14): на текущем языке
         confirmPanel.SetActive(true);
     }
 

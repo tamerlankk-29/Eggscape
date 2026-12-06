@@ -66,6 +66,7 @@ public static class SaveSystem
         d.settings.volume = Mathf.Clamp01(d.settings.volume);           // громкость строго 0..1
         d.settings.musicVolume = Mathf.Clamp01(d.settings.musicVolume); // НОВОЕ (12)
         d.settings.sfxVolume = Mathf.Clamp01(d.settings.sfxVolume);     // НОВОЕ (12)
+        if (!L10n.IsValid(d.settings.language)) d.settings.language = "kk";   // НОВОЕ (14): чужой язык -> казахский
         return d;
     }
 

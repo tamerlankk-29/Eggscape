@@ -8,6 +8,9 @@ using TMPro;
 // Неделя 12: громкость идёт в AudioMixer в децибелах (VolumeSettings), музыку играет MusicManager.
 public class ProfileSettings : MonoBehaviour
 {
+    // НОВОЕ (14): страница политики конфиденциальности (GitHub Pages)
+    public const string PrivacyPolicyUrl = "https://tamerlankk-29.github.io/eggscape-privacy/";
+
     public TMP_InputField nameField;
     public TMP_Dropdown colorDropdown;
     public Toggle fullscreenToggle;
@@ -63,5 +66,17 @@ public class ProfileSettings : MonoBehaviour
     {
         S.sfxVolume = value;
         VolumeSettings.Apply();
+    }
+
+    // НОВОЕ (14): кнопки ҚАЗ / РУС / ENG. On Click -> ProfileSettings.SetLanguage, в поле kk / ru / en
+    public void SetLanguage(string code)
+    {
+        L10n.SetLanguage(code);
+    }
+
+    // НОВОЕ (14): кнопка Privacy policy
+    public void OpenPrivacyPolicy()
+    {
+        Application.OpenURL(PrivacyPolicyUrl);
     }
 }
