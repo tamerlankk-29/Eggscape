@@ -1,5 +1,8 @@
 using UnityEngine;
 
+// Неделя 8-9. Панель SafeArea: кнопки и текст не залезают под вырез (notch) и закруглённые углы.
+// Screen.safeArea даёт видимый прямоугольник в пикселях. Делим на ширину и высоту экрана ->
+// получаем якоря 0..1, и углы панели совпадают с видимой частью экрана. Код из лекции 8-9.
 [RequireComponent(typeof(RectTransform))]
 public class SafeArea : MonoBehaviour
 {

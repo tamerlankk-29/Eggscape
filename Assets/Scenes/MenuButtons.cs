@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// Неделя 8-9. Кнопки главного меню и экрана победы: Quit, Settings, Back, открыть/закрыть панель.
+// Неделя 11: Back закрывает настройки и сохраняет save.json (момент сохранения 2).
 public class MenuButtons : MonoBehaviour
 {
     public GameObject settingsPanel;

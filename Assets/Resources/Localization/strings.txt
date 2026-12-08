@@ -1,0 +1,39 @@
+# Eggscape texts. Columns separated by TAB: key, en, ru, kk, match (optional: start of an old text in a scene).
+# \n = new line. Kazakh letters: Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ І і (the font Roboto-Regular SDF has all of them).
+btn_play	Play	Играть	Ойнау	
+btn_settings	Settings	Настройки	Баптаулар	
+btn_quit	Quit	Выход	Шығу	
+btn_help	How to play	Как играть	Қалай ойнау	
+btn_back	Back	Назад	Артқа	
+btn_cancel	Cancel	Отмена	Бас тарту	
+btn_delete	Delete	Удалить	Өшіру	
+btn_reset	Reset progress	Сбросить прогресс	Прогресті өшіру	
+btn_privacy	Privacy policy	Политика конфиденциальности	Құпиялылық саясаты	
+btn_to_menu	Back to Menu	В меню	Мәзірге	
+btn_resume	RESUME	ПРОДОЛЖИТЬ	ЖАЛҒАСТЫРУ	
+btn_menu	MENU	МЕНЮ	МӘЗІР	
+btn_restart	RESTART	ЗАНОВО	ҚАЙТА БАСТАУ	
+btn_fire	FIRE	ОГОНЬ	АТУ	
+btn_jump	JUMP	ПРЫЖОК	СЕКІРУ	
+btn_extra_life	+1 life (ad)	+1 жизнь (реклама)	+1 өмір (жарнама)	
+title_select_level	SELECT LEVEL	ВЫБОР УРОВНЯ	ДЕҢГЕЙДІ ТАҢДАҢЫЗ	
+title_win	YOU WIN!	ПОБЕДА!	ЖЕҢІС!	
+msg_win	The egg escaped the farm!	Яйцо сбежало с фермы!	Жұмыртқа фермадан қашып құтылды!	
+death_title	Out of hearts!	Жизни закончились!	Өмір таусылды!	
+lbl_master	Master	Общая	Жалпы	
+lbl_music	Music	Музыка	Музыка	
+lbl_sfx	SFX	Эффекты	Әсерлер	
+lbl_fullscreen	Fullscreen	Полный экран	Толық экран	
+lbl_language	Language	Язык	Тіл	
+lbl_name_placeholder	Your name...	Ваше имя...	Атыңыз...	Your name
+color_red	Red	Красный	Қызыл	
+color_blue	Blue	Синий	Көк	
+color_green	Green	Зелёный	Жасыл	
+hud_boss	Defeat the cow!	Победи корову!	Сиырды жең!	
+lvl_locked	LOCKED	ЗАКРЫТ	ЖАБЫҚ	
+lvl_best	Best	Рекорд	Рекорд	
+level_1_title	Meadow	Луг	Шалғын	
+level_2_title	Enemy Arena	Арена врагов	Жаулар аренасы	
+level_3_title	Cow Boss	Босс-корова	Сиыр-босс	
+msg_reset	Delete all progress?\n{0} finished level(s), best score {1}.\nUnlocked levels and settings will be lost.	Удалить весь прогресс?\nПройдено уровней: {0}, лучший счёт {1}.\nОткрытые уровни и настройки будут потеряны.	Барлық прогресті өшіру керек пе?\nӨтілген деңгейлер: {0}, үздік ұпай {1}.\nАшық деңгейлер мен баптаулар жойылады.	
+help_body	<b>How to play</b>\n\nThe egg is escaping from the farm!\n\nJoystick / WASD - move (slow: walk, fast: roll)\nJUMP / Space - jump\nFIRE / X / left mouse button - shoot\n\nCollect all the coins on a level to open the finish.\nWatch out for spikes, falling rocks and enemies.\nOn level 3, defeat the angry cow!	<b>Как играть</b>\n\nЯйцо сбегает с фермы!\n\nДжойстик / WASD - движение (медленно идёт, быстро катится)\nПРЫЖОК / Пробел - прыжок\nОГОНЬ / X / левая кнопка мыши - выстрел\n\nСоберите все монеты на уровне, чтобы открыть финиш.\nОсторожно: шипы, падающие камни и враги.\nНа 3-м уровне победите бешеную корову!	<b>Қалай ойнау керек</b>\n\nЖұмыртқа фермадан қашып барады!\n\nДжойстик / WASD - қозғалу (баяу жүреді, жылдам домалайды)\nСЕКІРУ / Бос орын - секіру\nАТУ / X / тінтуірдің сол жақ батырмасы - ату\n\nМәреге жету үшін деңгейдегі барлық тиындарды жинаңыз.\nАбайлаңыз: тікенектер, құлап жатқан тастар және жаулар.\n3-деңгейде ашулы сиырды жеңіңіз!	# Как играть

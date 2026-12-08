@@ -23,6 +23,7 @@ public class Boss : MonoBehaviour
 
     int hp;
     bool dead;
+    Collider[] cowColliders;              // НОВОЕ: коллайдеры самой коровы
 
     void Start()
     {
@@ -30,6 +31,7 @@ public class Boss : MonoBehaviour
         hpBar.maxValue = stats.maxHp;
         hpBar.value = hp;
         src = GetComponent<AudioSource>();
+        cowColliders = GetComponentsInChildren<Collider>();
         StartCoroutine(AttackLoop());
     }
 
@@ -80,11 +82,22 @@ public class Boss : MonoBehaviour
                 Vector3 dir = Quaternion.Euler(0f, angle, 0f) * toPlayer;
                 Vector3 pos = transform.position + dir * SpawnForward + Vector3.up * SpawnUp;
                 GameObject p = Instantiate(projectilePrefab, pos, Quaternion.identity);
+                IgnoreCow(p);                 // НОВОЕ: помидор не застревает в самой корове
                 p.GetComponent<Rigidbody>().linearVelocity = dir * stats.projectileSpeed;
             }
 
             yield return new WaitForSeconds(phase2 ? stats.phase2Pause : stats.phase1Pause);
         }
+    }
+
+    // Баг: коллайдер коровы (капсула ~9.4 м) торчит вперёд дальше точки появления помидора (2 м).
+    // Помидор рождался ВНУТРИ коровы, физика выталкивала его вниз, и центральный падал на землю.
+    // Решение: помидоры не сталкиваются с коровой, только с игроком и миром.
+    void IgnoreCow(GameObject projectile)
+    {
+        foreach (Collider pc in projectile.GetComponentsInChildren<Collider>())
+            foreach (Collider cc in cowColliders)
+                if (cc != null) Physics.IgnoreCollision(pc, cc);
     }
 
     IEnumerator Telegraph(float time)

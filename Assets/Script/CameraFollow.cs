@@ -1,5 +1,8 @@
 using UnityEngine;
 
+// Камера за яйцом: плавно (Lerp) едет к точке target + offset и смотрит на яйцо.
+// LateUpdate - после того, как яйцо уже сдвинулось в этом кадре, поэтому камера не дрожит.
+// Неделя 13: тряска (CameraShake.Offset) прибавляется ПОСЛЕ LookAt, иначе её не видно.
 public class CameraFollow : MonoBehaviour
 {
     public Transform target;

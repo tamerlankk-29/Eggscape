@@ -41,6 +41,7 @@ public class ShooterAI : MonoBehaviour
 
     void Start()
     {
+        if (stateLabel != null && !Debug.isDebugBuild) stateLabel.gameObject.SetActive(false);   // НОВОЕ (14): отладочная надпись только в Development Build
         SetState(State.Idle);
     }
 

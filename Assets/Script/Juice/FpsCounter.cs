@@ -11,6 +11,7 @@ public class FpsCounter : MonoBehaviour
     static FpsCounter I;
 
     TMP_Text label;
+    TMP_Text poolLabel;                 // НОВОЕ (14): кнопка POOL ON/OFF
     float timer;
     int frames;
     int fps;
@@ -26,6 +27,8 @@ public class FpsCounter : MonoBehaviour
     {
         // J в редакторе = то же, что кнопка FX
         if (Keyboard.current != null && Keyboard.current.jKey.wasPressedThisFrame) JuiceSwitch.Toggle();
+        // НОВОЕ (14): P = то же, что кнопка POOL (замер GC Alloc до / после пула)
+        if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame) PoolSwitch.Toggle();
 
         frames++;
         timer += Time.unscaledDeltaTime;      // реальное время: верно и во время hit stop
@@ -40,6 +43,7 @@ public class FpsCounter : MonoBehaviour
     {
         if (I == null || I.label == null) return;
         I.label.text = I.fps + " FPS  |  FX " + (JuiceSwitch.On ? "ON" : "OFF");
+        if (I.poolLabel != null) I.poolLabel.text = "POOL " + (PoolSwitch.On ? "ON" : "OFF");
     }
 
     void BuildUi()
@@ -60,7 +64,7 @@ public class FpsCounter : MonoBehaviour
         rt.anchorMin = new Vector2(0.5f, 0f);
         rt.anchorMax = new Vector2(0.5f, 0f);
         rt.pivot = new Vector2(0.5f, 0f);
-        rt.anchoredPosition = new Vector2(0f, 24f);
+        rt.anchoredPosition = new Vector2(-120f, 24f);   // НОВОЕ (14): левее, справа кнопка POOL
         rt.sizeDelta = new Vector2(320f, 56f);
         button.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.45f);
         button.GetComponent<Button>().onClick.AddListener(JuiceSwitch.Toggle);
@@ -79,5 +83,36 @@ public class FpsCounter : MonoBehaviour
         tmp.raycastTarget = false;
         label = tmp;
         label.text = "-- FPS  |  FX ON";
+        poolLabel = SmallButton(canvasGo.transform, new Vector2(170f, 24f), PoolSwitch.Toggle);   // НОВОЕ (14)
+        RefreshLabel();
+    }
+
+    // НОВОЕ (14): вторая кнопка того же вида
+    static TMP_Text SmallButton(Transform parent, Vector2 pos, UnityEngine.Events.UnityAction onClick)
+    {
+        GameObject button = new GameObject("PoolToggle", typeof(RectTransform), typeof(Image), typeof(Button));
+        button.transform.SetParent(parent, false);
+        RectTransform rt = button.GetComponent<RectTransform>();
+        rt.anchorMin = new Vector2(0.5f, 0f);
+        rt.anchorMax = new Vector2(0.5f, 0f);
+        rt.pivot = new Vector2(0.5f, 0f);
+        rt.anchoredPosition = pos;
+        rt.sizeDelta = new Vector2(200f, 56f);
+        button.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.45f);
+        button.GetComponent<Button>().onClick.AddListener(onClick);
+
+        GameObject text = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+        text.transform.SetParent(button.transform, false);
+        RectTransform trt = text.GetComponent<RectTransform>();
+        trt.anchorMin = Vector2.zero;
+        trt.anchorMax = Vector2.one;
+        trt.offsetMin = Vector2.zero;
+        trt.offsetMax = Vector2.zero;
+        TextMeshProUGUI tmp = text.GetComponent<TextMeshProUGUI>();
+        tmp.fontSize = 28f;
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.color = Color.white;
+        tmp.raycastTarget = false;
+        return tmp;
     }
 }

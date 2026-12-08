@@ -78,3 +78,8 @@ crashlytics-build.properties
 *.zip
 *.backup
 *.slnx
+
+# Week 14: never commit the signing key or its passwords
+*.keystore
+*.jks
+*keystore*.txt

@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// Неделя 8-9. Пауза: Time.timeScale = 0 останавливает физику, движение и всё, что идёт по Time.deltaTime.
+// Restart и Menu всегда возвращают timeScale = 1, иначе следующая сцена начнётся замороженной.
+// Неделя 12: в паузе музыка тише и глуше (снапшот Paused). Неделя 13: HitStop читает Paused.
 public class PauseMenu : MonoBehaviour
 {
     public GameObject pausePanel;   // dark full-screen panel with Resume / Restart / Menu

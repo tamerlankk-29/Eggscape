@@ -86,6 +86,14 @@ public class LevelLoader : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(WinDelay);
         Time.timeScale = 1f;                  // если игрок успел нажать паузу - следующая сцена не замёрзнет
+        // НОВОЕ (14): между уровнями - естественная пауза для interstitial (не чаще раза в 3 минуты).
+        // Показали - грузим сцену после закрытия рекламы. Не показали - сразу
+        if (!Ads.TryInterstitial(LoadNext)) LoadNext();
+    }
+
+    void LoadNext()
+    {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(level.nextScene);
     }
 

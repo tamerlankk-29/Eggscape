@@ -44,6 +44,7 @@ public class ChargerAI : MonoBehaviour
 
     void Start()
     {
+        if (stateLabel != null && !Debug.isDebugBuild) stateLabel.gameObject.SetActive(false);   // НОВОЕ (14): отладочная надпись только в Development Build
         home = transform.position;               // дом = точка появления из LevelData
         modelPos = model.localPosition;
         dashDir = transform.forward;

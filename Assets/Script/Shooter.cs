@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Pool;
 
 // Стрельба яйца. Перезарядка, скорость и время жизни пули - в PlayerStats.
 public class Shooter : MonoBehaviour
@@ -15,6 +16,23 @@ public class Shooter : MonoBehaviour
     float nextShot;
     AudioSource src;
     Player3D player;
+    ObjectPool<Bullet> pool;             // НОВОЕ (14): пули создаются один раз и переиспользуются
+
+    void Awake()
+    {
+        pool = new ObjectPool<Bullet>(
+            createFunc: () =>
+            {
+                Bullet b = Instantiate(bulletPrefab).GetComponent<Bullet>();
+                b.gameObject.SetActive(false);
+                b.pool = pool;
+                return b;
+            },
+            actionOnGet: null,                                   // включаем сами, после переноса к яйцу
+            actionOnRelease: b => b.gameObject.SetActive(false),
+            actionOnDestroy: b => Destroy(b.gameObject),         // только если пул переполнен
+            collectionCheck: true, defaultCapacity: 10, maxSize: 30);
+    }
 
     void Start()
     {
@@ -34,8 +52,19 @@ public class Shooter : MonoBehaviour
 
         Vector3 aim = player.aim;
         Vector3 spawnPos = transform.position + aim * SpawnForward + Vector3.up * SpawnUp;
-        GameObject b = Instantiate(bulletPrefab, spawnPos, Quaternion.LookRotation(aim));
-        b.GetComponent<Bullet>().Launch(stats.bulletSpeed, stats.bulletLifeTime); // НОВОЕ
+        Quaternion rot = Quaternion.LookRotation(aim);
+        Bullet b;
+        if (PoolSwitch.On)                                      // НОВОЕ (14): пул
+        {
+            b = pool.Get();
+            b.transform.SetPositionAndRotation(spawnPos, rot);
+            b.gameObject.SetActive(true);
+        }
+        else                                                    // POOL OFF: старый путь для замера "до"
+        {
+            b = Instantiate(bulletPrefab, spawnPos, rot).GetComponent<Bullet>();
+        }
+        b.Launch(stats.bulletSpeed, stats.bulletLifeTime);
         src.PlayVaried(shootClip);
     }
 }

@@ -13,7 +13,13 @@ public class LevelSelect : MonoBehaviour
     // Каждый раз, когда панель показывается, перечитываем сохранение
     void OnEnable()
     {
+        L10n.Changed += Refresh;          // НОВОЕ (14): сменили язык - перерисовать кнопки
         Refresh();
+    }
+
+    void OnDisable()
+    {
+        L10n.Changed -= Refresh;
     }
 
     public void Refresh()
@@ -26,12 +32,13 @@ public class LevelSelect : MonoBehaviour
             buttons[i].interactable = open;               // закрытую кнопку нельзя нажать, она серая
 
             LevelRecord record = save.GetRecord(level.number);
+            string title = L10n.Get("level_" + level.number + "_title");   // НОВОЕ (14): название на текущем языке
             if (!open)
-                labels[i].text = level.number + ". LOCKED";
+                labels[i].text = level.number + ". " + L10n.Get("lvl_locked");
             else if (record == null)
-                labels[i].text = level.number + ". " + level.title;
+                labels[i].text = level.number + ". " + title;
             else
-                labels[i].text = level.number + ". " + level.title + "\nBest: " + record.bestScore;
+                labels[i].text = level.number + ". " + title + "\n" + L10n.Get("lvl_best") + ": " + record.bestScore;
         }
     }
 

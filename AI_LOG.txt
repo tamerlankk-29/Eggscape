@@ -62,3 +62,16 @@ Claude wrote: Juice.cs, CameraShake.cs, HitStop.cs, HitFlash.cs, FpsCounter.cs, 
   edited CameraFollow, Player3D, Health, EnemyHealth, Boss, Bullet, BombHazard, LevelLoader, PauseMenu.
 I did: the HitFlash Shader Graph and material, checked and tuned particles and post-processing,
   readability tests, the phone test (FPS + Profiler), the before/after video.
+
+=== Assignment 14-15 - Release Sprint ===
+Tool: Claude (claude.ai, agent with access to my project folder)
+Asked: step-by-step guide, the ads / localization / pooling code, the store page and the defense report.
+Claude wrote: Ads/Ads.cs, AdsBoot.cs, Eggscape.Ads.asmdef, DeathOffer.cs, Localization/L10n.cs,
+  LocalizedText.cs, LocalizedDropdown.cs, strings.txt, Editor/L10nTools.cs (Attach + Fit Texts),
+  Editor/StoreShots.cs, Pooling/PoolSwitch.cs, PooledParticle.cs, the privacy policy page;
+  edited Shooter, Bullet, Juice, FpsCounter, Health, LevelLoader, LevelSelect, Hud, ResetProgress,
+  SaveData, SaveSystem, ProfileSettings, Boss (tomato fix), the three enemy AIs.
+  Made the icon, the feature graphic and store_page.pdf from my screenshots.
+I did: AdMob settings and the dependency resolve, the GitHub Pages site, the language and privacy
+  buttons, ran the localization tools and checked every screen in kk/ru/en, Player Settings,
+  the keystore, the AAB/APK builds, the Profiler measurements, the store screenshots, the video.
