@@ -95,6 +95,10 @@ public class DeathOffer : MonoBehaviour
         rt.sizeDelta = size;
         TextMeshProUGUI t = go.GetComponent<TextMeshProUGUI>();
         t.fontSize = fontSize;
+        t.enableAutoSizing = true;                      // длинный перевод уменьшается, а не вылезает
+        t.fontSizeMax = fontSize;
+        t.fontSizeMin = fontSize * 0.45f;
+        t.textWrappingMode = TextWrappingModes.NoWrap;
         t.alignment = TextAlignmentOptions.Center;
         t.color = Color.white;
         t.raycastTarget = false;

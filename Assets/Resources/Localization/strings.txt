@@ -3,7 +3,7 @@
 btn_play	Play	Играть	Ойнау	
 btn_settings	Settings	Настройки	Баптаулар	
 btn_quit	Quit	Выход	Шығу	
-btn_help	How to play	Как играть	Қалай ойнау керек	
+btn_help	How to play	Как играть	Қалай ойнау	
 btn_back	Back	Назад	Артқа	
 btn_cancel	Cancel	Отмена	Бас тарту	
 btn_delete	Delete	Удалить	Өшіру	
